@@ -1,0 +1,36 @@
+services:
+  minio:
+    image: docker.arvancloud.ir/minio/minio:latest
+    container_name: minio-plate-server
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    networks:
+      - app-net
+    restart: unless-stopped
+
+  python-app:
+    build: .
+    image: plate_label_minio_writer:latest 
+    container_name: plate_label_minio_writer_v2
+    depends_on:
+      - minio
+    environment:
+      MINIO_ENDPOINT: "minio:9001"
+      MINIO_ACCESS_KEY: "minioadmin"
+      MINIO_SECRET_KEY: "minioadmin"
+    ports:
+      - "8003:8003"
+    networks:
+      - app-net
+    volumes:
+      - ./configs:/app/configs
+    # command: tail -f /dev/null  # Keep commented — we want the app to run
+
+networks:
+  app-net:
+    driver: bridge

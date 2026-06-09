@@ -1,0 +1,15 @@
+curl -X POST http://localhost:8003/config \
+  -H "Content-Type: application/json" \
+  -d '{
+    "rtsp_urls": [
+      { "id": 11, "url": "rtsp://admin:Aa123456!@192.168.7.108:554/cam/realmonitor?channel=1&subtype=0" },
+    ],
+    "log_level": "INFO",
+    "endpoint": "minio:9000",
+    "access_key": "minioadmin",
+    "secret_key": "minioadmin",
+    "bucket": "detector-frames",
+    "dashboard_ws": "ws://0.0.0.0:8075",
+    "upload_interval": 5,
+    cleanup_minio: false
+  }'

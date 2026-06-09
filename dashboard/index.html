@@ -1,0 +1,97 @@
+<!-- Save this as dashboard/index.html (create a folder named "dashboard" next to your Python file) -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>License Plate Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f0f0f0; }
+        h1 { text-align: center; }
+        #latest { background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .plate { font-size: 2.5em; font-weight: bold; color: #0066cc; }
+        table { width: 100%; border-collapse: collapse; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background: #0066cc; color: white; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        #status { text-align: center; color: #666; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>License Plate Recognition Dashboard</h1>
+    <div id="latest">
+        <h2>Latest Detections</h2>
+        <div id="latest-plates">No detections yet – waiting for data...</div>
+    </div>
+    <h2>Detection History</h2>
+    <table id="plates">
+        <thead>
+            <tr>
+                <th>Time</th>
+                <th>Camera ID</th>
+                <th>Plate</th>
+                <th>Confidence</th>
+                <th>MinIO Path</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+    <div id="status">Connecting to server...</div>
+
+    <script>
+        const ws = new WebSocket(`ws://${location.host}/ws/dashboard`);
+        const latestDiv = document.getElementById('latest-plates');
+        const tableBody = document.querySelector('#plates tbody');
+        const statusDiv = document.getElementById('status');
+
+        ws.onopen = () => {
+            statusDiv.textContent = 'Connected – waiting for plate detections';
+        };
+
+        ws.onmessage = (event) => {
+            const data = JSON.parse(event.data);
+            const ts = new Date(data.timestamp * 1000).toLocaleString();
+
+            // Update latest detections (big display)
+            latestDiv.innerHTML = '<strong>Batch time:</strong> ' + ts + '<br><br>';
+            data.results.forEach(res => {
+                const p = document.createElement('p');
+                p.innerHTML = `<strong>Cam ${res.cam_id}:</strong> <span class="plate">${res.ocr}</span> (confidence: ${res.confidence.toFixed(4)})`;
+                latestDiv.appendChild(p);
+            });
+            if (data.results.length === 0) {
+                latestDiv.innerHTML += '<p>No plates detected in this batch.</p>';
+            }
+
+            // Add to history table (newest on top)
+            data.results.forEach(res => {
+                const row = tableBody.insertRow(0);
+                row.insertCell(0).textContent = ts;
+                row.insertCell(1).textContent = res.cam_id;
+                const plateCell = row.insertCell(2);
+                plateCell.textContent = res.ocr;
+                plateCell.style.fontWeight = 'bold';
+                plateCell.style.color = '#0066cc';
+                row.insertCell(3).textContent = res.confidence.toFixed(4);
+                row.insertCell(4).textContent = res.minio_path;
+            });
+
+            // Limit history to ~100 rows
+            if (tableBody.rows.length > 100) {
+                tableBody.deleteRow(tableBody.rows.length - 1);
+            }
+
+            statusDiv.textContent = `Last update: ${ts} (${data.results.length} plates)`;
+        };
+
+        ws.onclose = () => {
+            statusDiv.textContent = 'Disconnected from server';
+        };
+
+        ws.onerror = (err) => {
+            statusDiv.textContent = 'WebSocket error';
+            console.error(err);
+        };
+    </script>
+</body>
+</html>

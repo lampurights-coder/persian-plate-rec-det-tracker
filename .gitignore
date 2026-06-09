@@ -1,0 +1,98 @@
+# Dependency directories
+node_modules/
+jspm_packages/
+vendor/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+*.engine
+*.trt   
+*.onnx
+
+# Build outputs
+dist/
+build/
+out/
+target/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.class
+*.jar
+*.war
+*.ear
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.sublime-*
+.project
+.classpath
+.settings/
+
+# Logs and databases
+*.log
+*.sql
+*.sqlite
+*.db
+*.pid
+*.seed
+*.pid.lock
+
+# Environment and configuration
+.env
+.env.local
+.env.*.local
+*.env
+config.local.*
+*.secret
+*.key
+
+# Package manager lock files (often ignored to avoid conflicts)
+# package-lock.json
+# yarn.lock
+# Gemfile.lock
+# poetry.lock
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Testing
+coverage/
+.nyc_output/
+.pytest_cache/
+.tox/
+htmlcov/
+*.cover
+.coverage
+
+# Temporary files
+*.tmp
+*.temp
+*.cache
+.cache
+
+# Docker (if you store images locally)
+docker-compose.override.yml
+*.tar.gz
+*.docker

@@ -1,0 +1,14 @@
+rtsp_urls:
+- id: 11
+  url: rtsp://admin:Aa123456!@192.168.7.108:554/cam/realmonitor?channel=1&subtype=0
+- id: 12
+  url: rtsp://admin:123456@192.168.7.102:554/stream0
+log_level: INFO
+endpoint: 0.0.0.0:9003
+access_key: minioadmin
+secret_key: minioadmin
+bucket: detector-frames
+dashboard_ws: ws://192.168.7.119:8075
+upload_interval: 5
+# true = remove losing frames from MinIO (default). false = rename x.jpg -> x_deleted.jpg
+cleanup_minio: false

@@ -1,0 +1,100 @@
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Version control
+.svn/
+.hg/
+
+# CI/CD
+.github/
+.gitlab/
+.azure-pipelines/
+.travis.yml
+circle.yml
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs and temp files
+*.log
+*.tmp
+*.temp
+*.cache
+.cache/
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Docker files (avoid copy)
+Dockerfile
+docker-compose*.yml
+.dockerignore
+
+# Build artifacts
+dist/
+build/
+out/
+target/
+*.exe
+*.dll
+*.jar
+
+# Tests and coverage
+test/
+tests/
+coverage/
+.nyc_output/
+*.test.js
+*.spec.js
+*.test.py
+
+# Documentation (unless needed)
+README.md
+CHANGELOG.md
+LICENSE
+docs/
+
+# OS specific
+Thumbs.db
+.DS_Store
+
+# Secrets and keys
+*.key
+*.pem
+*.crt
+*.secret
+*.p12
+
+# CI scripts (usually not needed)
+.gitlab-ci.yml
+.github/workflows/
+jenkins/
